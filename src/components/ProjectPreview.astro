@@ -1,0 +1,161 @@
+---
+import type { PreviewTheme } from '../data/site';
+
+interface Props {
+  title: string;
+  theme: PreviewTheme;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { title, theme, image, imageAlt } = Astro.props;
+---
+
+<div class="preview-frame">
+  {image ? (
+    <img src={image} alt={imageAlt ?? `${title} preview`} class="preview-img" loading="lazy" />
+  ) : theme === 'adoption' ? (
+    <svg viewBox="0 0 640 380" class="preview-svg" role="img" aria-label={`${title} enterprise dashboard preview`}>
+      <rect width="640" height="380" fill="#111316" />
+      <rect x="44" y="38" width="552" height="304" rx="12" fill="#15181C" stroke="#F4F1EA" stroke-opacity="0.09" />
+      <line x1="44" y1="90" x2="596" y2="90" stroke="#F4F1EA" stroke-opacity="0.07" />
+      <text x="72" y="70" fill="#F4F1EA" font-family="Georgia, serif" font-style="italic" font-size="19">Adoption Console</text>
+      <rect x="424" y="52" width="146" height="24" rx="12" fill="#C8B28E" fill-opacity="0.14" stroke="#C8B28E" stroke-opacity="0.35" />
+      <text x="497" y="68" text-anchor="middle" fill="#C8B28E" font-family="monospace" font-size="10">10K+ USERS</text>
+
+      <rect x="72" y="114" width="158" height="60" rx="8" fill="#191C21" stroke="#F4F1EA" stroke-opacity="0.08" />
+      <text x="88" y="136" fill="#8A8882" font-family="monospace" font-size="9">API LAYER</text>
+      <text x="88" y="158" fill="#F4F1EA" font-family="monospace" font-size="12">Spring Boot</text>
+
+      <rect x="242" y="114" width="158" height="60" rx="8" fill="#191C21" stroke="#F4F1EA" stroke-opacity="0.08" />
+      <text x="258" y="136" fill="#8A8882" font-family="monospace" font-size="9">STORE</text>
+      <text x="258" y="158" fill="#F4F1EA" font-family="monospace" font-size="12">PostgreSQL</text>
+
+      <rect x="412" y="114" width="158" height="60" rx="8" fill="#191C21" stroke="#F4F1EA" stroke-opacity="0.08" />
+      <text x="428" y="136" fill="#8A8882" font-family="monospace" font-size="9">FILTERS</text>
+      <text x="428" y="158" fill="#C8B28E" font-family="monospace" font-size="12">Region · Role</text>
+
+      <text x="72" y="206" fill="#8A8882" font-family="monospace" font-size="9.5">ASSET ADOPTION BY CATEGORY</text>
+      <g>
+        <text x="72" y="236" fill="#B4B2AC" font-family="monospace" font-size="10.5">MCPs</text>
+        <rect x="166" y="226" width="320" height="10" rx="5" fill="#F4F1EA" fill-opacity="0.07" />
+        <rect x="166" y="226" width="276" height="10" rx="5" fill="#C8B28E" />
+        <text x="570" y="236" text-anchor="end" fill="#F4F1EA" font-family="monospace" font-size="10.5">High</text>
+      </g>
+      <g>
+        <text x="72" y="266" fill="#B4B2AC" font-family="monospace" font-size="10.5">Personas</text>
+        <rect x="166" y="256" width="320" height="10" rx="5" fill="#F4F1EA" fill-opacity="0.07" />
+        <rect x="166" y="256" width="224" height="10" rx="5" fill="#F4F1EA" fill-opacity="0.62" />
+        <text x="570" y="266" text-anchor="end" fill="#B4B2AC" font-family="monospace" font-size="10.5">Growing</text>
+      </g>
+      <g>
+        <text x="72" y="296" fill="#B4B2AC" font-family="monospace" font-size="10.5">Rules/Skills</text>
+        <rect x="166" y="286" width="320" height="10" rx="5" fill="#F4F1EA" fill-opacity="0.07" />
+        <rect x="166" y="286" width="250" height="10" rx="5" fill="#5EBA8A" fill-opacity="0.72" />
+        <text x="570" y="296" text-anchor="end" fill="#B4B2AC" font-family="monospace" font-size="10.5">Rated</text>
+      </g>
+    </svg>
+  ) : theme === 'smartgrid' ? (
+    <svg viewBox="0 0 640 380" class="preview-svg" role="img" aria-label={`${title} dual blockchain energy architecture`}>
+      <rect width="640" height="380" fill="#111316" />
+      <text x="48" y="42" fill="#8A8882" font-family="monospace" font-size="10">DUAL-CHAIN ENERGY MARKETPLACE</text>
+      <text x="592" y="42" text-anchor="end" fill="#C8B28E" font-family="monospace" font-size="10">−47% GRID LOAD</text>
+
+      <rect x="48" y="72" width="236" height="214" rx="12" fill="#16181C" stroke="#C8B28E" stroke-opacity="0.45" />
+      <text x="72" y="102" fill="#C8B28E" font-family="monospace" font-size="10">CHAIN A · HIGH FREQ</text>
+      <text x="72" y="124" fill="#F4F1EA" font-family="Georgia, serif" font-style="italic" font-size="22">P2P Trading</text>
+      <g stroke="#C8B28E" stroke-opacity="0.45" stroke-width="1.2">
+        <line x1="112" y1="184" x2="218" y2="184" />
+        <line x1="112" y1="184" x2="165" y2="244" />
+        <line x1="218" y1="184" x2="165" y2="244" />
+      </g>
+      <circle cx="112" cy="184" r="14" fill="#111316" stroke="#C8B28E" stroke-width="1.5" />
+      <circle cx="218" cy="184" r="14" fill="#111316" stroke="#C8B28E" stroke-width="1.5" />
+      <circle cx="165" cy="244" r="14" fill="#111316" stroke="#5EBA8A" stroke-width="1.5" />
+      <text x="112" y="188" text-anchor="middle" fill="#F4F1EA" font-family="monospace" font-size="8.5">P1</text>
+      <text x="218" y="188" text-anchor="middle" fill="#F4F1EA" font-family="monospace" font-size="8.5">P2</text>
+      <text x="165" y="248" text-anchor="middle" fill="#F4F1EA" font-family="monospace" font-size="8.5">B1</text>
+
+      <path d="M284 179 H356" stroke="#F4F1EA" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="4 4" />
+      <rect x="292" y="148" width="56" height="22" rx="4" fill="#1C1E22" stroke="#F4F1EA" stroke-opacity="0.14" />
+      <text x="320" y="163" text-anchor="middle" fill="#B4B2AC" font-family="monospace" font-size="8.5">BRIDGE</text>
+
+      <rect x="356" y="72" width="236" height="214" rx="12" fill="#16181C" stroke="#F4F1EA" stroke-opacity="0.12" />
+      <text x="380" y="102" fill="#8A8882" font-family="monospace" font-size="10">CHAIN B · LOW FREQ</text>
+      <text x="380" y="124" fill="#F4F1EA" font-family="Georgia, serif" font-style="italic" font-size="22">P2Grid Settle</text>
+      <rect x="380" y="154" width="188" height="34" rx="6" fill="#111316" stroke="#F4F1EA" stroke-opacity="0.1" />
+      <text x="394" y="175" fill="#B4B2AC" font-family="monospace" font-size="10">block #1042 · settled</text>
+      <rect x="380" y="200" width="188" height="34" rx="6" fill="#111316" stroke="#F4F1EA" stroke-opacity="0.1" />
+      <text x="394" y="221" fill="#5EBA8A" font-family="monospace" font-size="10">audit · verified</text>
+
+      <rect x="48" y="308" width="544" height="38" rx="8" fill="#15181C" stroke="#F4F1EA" stroke-opacity="0.08" />
+      <text x="320" y="331" text-anchor="middle" fill="#B4B2AC" font-family="monospace" font-size="10">ETHEREUM · SOLIDITY · NASH EQUILIBRIUM MATCHING</text>
+    </svg>
+  ) : (
+    <svg viewBox="0 0 640 380" class="preview-svg" role="img" aria-label={`${title} MPI distributed architecture`}>
+      <rect width="640" height="380" fill="#111316" />
+      <text x="48" y="42" fill="#8A8882" font-family="monospace" font-size="10">MPI PARALLEL QUICKSORT · 5M ELEMENTS</text>
+      <text x="592" y="42" text-anchor="end" fill="#C8B28E" font-family="monospace" font-size="10">46× SPEEDUP (1 → 16)</text>
+
+      <g stroke="#F4F1EA" stroke-opacity="0.18" stroke-width="1.2">
+        <path d="M180 184 C220 184, 218 96, 256 96" fill="none" />
+        <path d="M180 184 C220 184, 218 154, 256 154" fill="none" />
+        <path d="M180 184 C220 184, 218 214, 256 214" fill="none" />
+        <path d="M180 184 C220 184, 218 272, 256 272" fill="none" />
+
+        <path d="M388 96 C426 96, 424 184, 460 184" fill="none" />
+        <path d="M388 154 C426 154, 424 184, 460 184" fill="none" />
+        <path d="M388 214 C426 214, 424 184, 460 184" fill="none" />
+        <path d="M388 272 C426 272, 424 184, 460 184" fill="none" />
+      </g>
+
+      <rect x="48" y="138" width="132" height="92" rx="10" fill="#171A1E" stroke="#C8B28E" stroke-opacity="0.45" />
+      <text x="114" y="168" text-anchor="middle" fill="#C8B28E" font-family="monospace" font-size="9.5">RANK 0</text>
+      <text x="114" y="191" text-anchor="middle" fill="#F4F1EA" font-family="monospace" font-size="11.5">Partition</text>
+      <text x="114" y="211" text-anchor="middle" fill="#8A8882" font-family="monospace" font-size="9">MPI Scatter</text>
+
+      <rect x="256" y="74" width="132" height="44" rx="8" fill="#171A1E" stroke="#F4F1EA" stroke-opacity="0.14" />
+      <circle cx="276" cy="96" r="3.5" fill="#5EBA8A" />
+      <text x="290" y="100" fill="#F4F1EA" font-family="monospace" font-size="10.5">ranks 01–04</text>
+
+      <rect x="256" y="132" width="132" height="44" rx="8" fill="#171A1E" stroke="#F4F1EA" stroke-opacity="0.14" />
+      <circle cx="276" cy="154" r="3.5" fill="#5EBA8A" />
+      <text x="290" y="158" fill="#F4F1EA" font-family="monospace" font-size="10.5">ranks 05–08</text>
+
+      <rect x="256" y="192" width="132" height="44" rx="8" fill="#171A1E" stroke="#C8B28E" stroke-opacity="0.38" />
+      <circle cx="276" cy="214" r="3.5" fill="#C8B28E" />
+      <text x="290" y="218" fill="#F4F1EA" font-family="monospace" font-size="10.5">ranks 09–12</text>
+
+      <rect x="256" y="250" width="132" height="44" rx="8" fill="#171A1E" stroke="#F4F1EA" stroke-opacity="0.14" />
+      <circle cx="276" cy="272" r="3.5" fill="#5EBA8A" />
+      <text x="290" y="276" fill="#F4F1EA" font-family="monospace" font-size="10.5">ranks 13–16</text>
+
+      <rect x="460" y="138" width="132" height="92" rx="10" fill="#171A1E" stroke="#5EBA8A" stroke-opacity="0.45" />
+      <text x="526" y="168" text-anchor="middle" fill="#5EBA8A" font-family="monospace" font-size="9.5">GATHER</text>
+      <text x="526" y="191" text-anchor="middle" fill="#F4F1EA" font-family="monospace" font-size="11.5">Sorted Out</text>
+      <text x="526" y="211" text-anchor="middle" fill="#8A8882" font-family="monospace" font-size="9">5M Elements</text>
+
+      <rect x="48" y="314" width="544" height="34" rx="8" fill="#15181C" stroke="#F4F1EA" stroke-opacity="0.08" />
+      <text x="320" y="335" text-anchor="middle" fill="#B4B2AC" font-family="monospace" font-size="9.5">C / C++  ·  DYNAMIC LOAD BALANCING  ·  16 CONCURRENT PROCESSES</text>
+    </svg>
+  )}
+</div>
+
+<style>
+  .preview-frame {
+    position: relative;
+    aspect-ratio: 16 / 9.5;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: #111316;
+    border: 1px solid var(--line);
+  }
+
+  .preview-svg,
+  .preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s var(--ease-out);
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/site';
+---
+
+<BaseLayout title={`Page not found — ${profile.name}`} description="The requested page could not be found.">
+  <section class="not-found">
+    <div class="container nf-inner">
+      <span class="mono nf-code">404</span>
+      <h1 class="nf-title">
+        This page wandered <span class="serif-italic">off-grid</span>.
+      </h1>
+      <p class="nf-sub">The link may be outdated or the page may have moved.</p>
+      <a href="/" class="btn btn-primary">Return home</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: calc(100vh - 220px);
+    display: grid;
+    place-items: center;
+    padding-block: 4rem;
+  }
+
+  .nf-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .nf-code {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+
+  .nf-title {
+    margin: 0;
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  .nf-title .serif-italic {
+    color: var(--accent);
+    font-size: 1.1em;
+  }
+
+  .nf-sub {
+    margin: 0 0 0.5rem;
+    color: var(--ink-secondary);
+  }
+</style>
