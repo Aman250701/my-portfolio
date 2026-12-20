@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Update this URL after deploying to Vercel or connecting your custom domain
-Sitemap: https://your-portfolio.vercel.app/sitemap.xml
+Sitemap: https://aman-swe.vercel.app/sitemap.xml

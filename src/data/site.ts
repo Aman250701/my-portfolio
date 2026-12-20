@@ -95,7 +95,7 @@ export interface QuickFact {
 
 export const siteConfig = {
   /** Update after deploying to Vercel or adding a custom domain. */
-  url: 'https://your-portfolio.vercel.app',
+  url: 'https://aman-swe.vercel.app',
   title: 'Aman Kumar — Software Engineer',
   description:
     'Portfolio of Aman Kumar, a Software Engineer at Amdocs in Pune, India (M.Tech IT, NITK Surathkal) building scalable Java/Spring Boot microservices, developer platforms, and distributed systems.',
