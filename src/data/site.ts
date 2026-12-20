@@ -5,7 +5,7 @@
  */
 
 export type ProjectCategory = 'Full-Stack' | 'Systems';
-export type PreviewTheme = 'adoption' | 'smartgrid' | 'parallel';
+export type PreviewTheme = 'adoption' | 'lifetracker' | 'akos' | 'smartgrid' | 'parallel';
 
 export interface SocialLink {
   label: string;
@@ -204,8 +204,76 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: 'smart-grid-dual-blockchain',
+    slug: 'life-tracker',
     index: '02',
+    title: 'Life Tracker',
+    category: 'Full-Stack',
+    context: 'Personal Project · Open Source',
+    year: '2026',
+    role: 'Creator & Full-Stack Engineer',
+    team: 'Solo Build',
+    timeline: 'Ongoing (M0–M6 shipped)',
+    tagline: 'Zero-knowledge personal Life Operating System with client-side envelope encryption.',
+    summary:
+      'Monorepo full-stack app visualizing life from birth onward in a 60fps Life-in-Weeks grid, with goals, habit heatmaps, journals, health trends, and finance tracking encrypted client-side in the browser.',
+    previewTheme: 'lifetracker',
+    stack: ['React 19', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'AES-256-GCM', 'Argon2id'],
+    metrics: [
+      { value: 'AES-256', label: 'Client-side envelope encryption' },
+      { value: 'Argon2id', label: '64 MiB key derivation (WASM)' },
+      { value: '6+ Modules', label: 'Grid, goals, health & finance' },
+    ],
+    repoUrl: 'https://github.com/Aman250701/life-tracker',
+    problem:
+      'Personal tracking tools typically store sensitive journal entries, health metrics, and financial records in plaintext on third-party servers, forcing users to choose between convenience and privacy.',
+    approach:
+      'Built a TypeScript monorepo (apps/web, apps/api, packages/contracts, packages/crypto) with React 19, Vite, Tailwind v4, NestJS 11, and NeonDB PostgreSQL via Prisma. Every record is encrypted in the browser before sync using a RAM-only non-extractable VMK derived via Argon2id and per-record HKDF-SHA256 subkeys with AES-256-GCM and canonical AAD binding.',
+    outcome:
+      'Shipped six working modules on free-tier infrastructure (Vercel + Render + NeonDB): Life-in-Weeks grid with eras and milestones, delta sync with encrypted cache, sanitized Markdown weekly journal, cascading goals and habit heatmaps, health records with Recharts trends, and minor-unit finance tracking with budgets and net worth.',
+    highlights: [
+      'Shared @life-tracker/crypto package runs identically in browsers (Web Crypto + WASM) and Node.js 22+ with recovery-key wrapping.',
+      'Defense-in-depth defaults: strict CSP (wasm-unsafe-eval), Helmet, rate throttling, no-referrer, and frame-ancestors none.',
+      'End-to-end typed contracts across API and client with Vitest, Jest, ESLint, and automated CI checks.',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'akos',
+    index: '03',
+    title: 'AKOS — Browser Operating System',
+    category: 'Systems',
+    context: 'Personal Project · Open Source',
+    year: '2026',
+    role: 'Creator & Systems Engineer',
+    team: 'Solo Build',
+    timeline: 'Personal Build',
+    tagline: 'Hybrid microkernel desktop in the browser with an IndexedDB VFS and live Alpine Linux VM.',
+    summary:
+      'Instant-booting React + TypeScript web OS featuring a POSIX-style persistent filesystem, process manager, interactive shell, 10 built-in apps, sandboxed plugin SDK, and two-way 9P sync with Alpine Linux running via v86/WASM.',
+    previewTheme: 'akos',
+    stack: ['React 19', 'TypeScript', 'Vite', 'IndexedDB', 'v86 / WASM', 'xterm.js', 'CodeMirror 6'],
+    metrics: [
+      { value: '10 Apps', label: 'Built-in desktop app suite' },
+      { value: 'v86 + 9P', label: 'Two-way Linux WASM sync' },
+      { value: 'POSIX VFS', label: 'IndexedDB-persisted filesystem' },
+    ],
+    repoUrl: 'https://github.com/Aman250701/akos',
+    problem:
+      'Web desktops are usually shallow UI demos without real file persistence, process semantics, or genuine Unix tooling — while pure WASM VMs take too long to boot before anything feels usable.',
+    approach:
+      'Designed a hybrid microkernel architecture: an instant-booting native web desktop powered by a POSIX-style IndexedDB virtual filesystem, PID-based process manager, typed IPC event bus, and akos-sh shell (pipes, redirects, chaining, $VARS), paired with a lazy-loaded v86 x86-to-WASM Linux VM (Alpine 3.25 / Buildroot 6.8) synced live via 9P.',
+    outcome:
+      'Delivered a complete browser workspace with File Explorer (drag-and-drop, Recycle Bin, JSZip downloads), dual-tab Terminal, CodeMirror 6 Notes & Code (with Run in Linux), Web Playground, Canvas Studio, Gallery & Media, Task Manager (live SVG sparklines), Settings, and a sandboxed iframe Plugin SDK over postMessage.',
+    highlights: [
+      'Cross-origin isolated (COOP: same-origin, COEP: credentialless) to enable SharedArrayBuffer for WebAssembly virtualization.',
+      'Binary-safe host drag-and-drop import, per-file downloads, and live two-way 9P sync across /home/user directories.',
+      'Sandboxed App Store & Plugin SDK allowing third-party iframe plugins to request vfs:read, vfs:write, notify, and window actions via postMessage.',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'smart-grid-dual-blockchain',
+    index: '04',
     title: 'Smart Grid P2P Energy Trading',
     category: 'Systems',
     context: 'Research Project · NITK Surathkal',
@@ -238,7 +306,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'high-performance-parallel-sorting',
-    index: '03',
+    index: '05',
     title: 'Distributed Parallel Sorting',
     category: 'Systems',
     context: 'Systems Project',
